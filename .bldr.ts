@@ -5,6 +5,7 @@
 // `bldr/rust-tools` and `rust` are names the consuming bldr workspace gives
 // its Rust build library and Rust toolchain image.
 
+import { Duration } from "bldr";
 import { Cargo, CargoToolchain } from "bldr/rust-tools";
 import rust from "rust";
 
@@ -17,5 +18,5 @@ export const lib: Cargo = new Cargo({
     scope,
     toolchain: new CargoToolchain({ baseImage: rust }),
     source: member.rootDirectory,
-    test: { lib: true, tests: true, noFailFast: true, timeoutSecs: 600 },
+    test: { lib: true, tests: true, noFailFast: true, timeout: Duration.minutes(10) },
 });
